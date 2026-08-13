@@ -71,7 +71,7 @@
   }
   .header-rule { height: 1.2mm; background: var(--brass); }
 
-  .content { padding: 9mm 20mm 0; }
+  .content { padding: 7.5mm 20mm 0; }
 
   /* セクション見出し */
   .section-title {
@@ -166,13 +166,13 @@
   }
 
   /* 性能比較表 */
-  .cmp-block { margin-bottom: 5mm; }
+  .cmp-block { margin-bottom: 3.8mm; }
   .cmp-block h3 {
     font-family: var(--f-mincho);
     font-size: 11pt;
     font-weight: 700;
     color: var(--sumi);
-    margin-bottom: 2mm;
+    margin-bottom: 1.6mm;
     letter-spacing: 0.1em;
   }
   .arrow {
@@ -195,7 +195,7 @@
   table.cmp { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
   .cmp th, .cmp td {
     border: 1px solid var(--rule);
-    padding: 1.7mm 2.5mm;
+    padding: 1.5mm 2.4mm;
     text-align: left;
     vertical-align: top;
     line-height: 1.55;
@@ -229,6 +229,8 @@
   .cmp td.own-col { background: var(--card-bg); }
   .cmp .li { padding-left: 1em; text-indent: -1em; }
 
+  .pyr-head .pi { height: 8mm; display: block; }
+  .cmp th.grade .gh { display: block; height: 5.5mm; margin: 0.3mm auto 0.8mm; }
   /* 数値の見方 */
   .metric { margin-bottom: 4mm; font-size: 9.5pt; line-height: 1.9; text-align: justify; }
   .metric .mark { color: var(--brass); }
@@ -331,7 +333,7 @@
     <div class="pyramids">
       <div class="pyr">
         <div class="pyr-head">
-          <span class="name">断熱性能</span>
+          <svg class="pi" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#2A2A28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22 L24 7 L42 22"/><path d="M10 22 V39 H38 V22"/></g><g fill="none" stroke="#A68B5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 26 V35 H33 V26"/><path d="M19.5 31 q2.3 -3 4.5 0 q2.3 3 4.5 0"/></g></svg><span class="name">断熱性能</span>
           <span class="chip">当社 UA値 0.40〜0.56</span>
         </div>
         <div class="tier t1 own"><span class="t-label">HEAT20 G2</span><span class="t-value">UA値 0.46</span></div>
@@ -341,7 +343,7 @@
       </div>
       <div class="pyr">
         <div class="pyr-head">
-          <span class="name">気密性能</span>
+          <svg class="pi" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#2A2A28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22 L26 8 L42 22"/><path d="M14 22 V39 H38 V22"/></g><g fill="none" stroke="#A68B5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14 q4 -2.5 7 1.5"/><path d="M1 23 q4 -1.5 6.5 2"/><path d="M3 32 q3.5 -1 5.5 2.5"/></g></svg><span class="name">気密性能</span>
           <span class="chip">当社 実測 C値 0.1〜0.2</span>
         </div>
         <div class="tier t1 own"><span class="t-label">実測 0.1〜0.2</span><span class="t-value">全国トップクラス</span></div>
@@ -351,7 +353,7 @@
       </div>
       <div class="pyr">
         <div class="pyr-head">
-          <span class="name">耐震性能</span>
+          <svg class="pi" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#2A2A28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20 L24 5 L42 20"/><path d="M10 20 V36 H38 V20"/></g><path fill="none" stroke="#A68B5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 44 l4.5 -3 l4.5 3 l4.5 -3 l4.5 3 l4.5 -3 l4.5 3 l4.5 -3 l4.5 3"/></svg><span class="name">耐震性能</span>
           <span class="chip">当社 耐震等級3</span>
         </div>
         <div class="tier t1 own"><span class="t-label">耐震等級3</span><span class="t-value">等級1の1.5倍</span></div>
@@ -379,15 +381,15 @@
   </div>
   <div class="header-rule"></div>
   <div class="content">
-    <div class="cmp-block" style="margin-top: 2mm;">
+    <div class="cmp-block" style="margin-top: 1mm;">
       <h3>耐震等級のちがい</h3>
       <div class="arrow"><span>安全性が高くなる</span></div>
       <table class="cmp">
         <tr>
           <th class="corner">等級(低 → 高)</th>
-          <th class="grade g-low">耐震等級1</th>
-          <th class="grade g-mid">耐震等級2</th>
-          <th class="grade g-own">耐震等級3<small>当社標準</small></th>
+          <th class="grade g-low"><svg class="gh" viewBox="0 0 48 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20 L24 6 L42 20"/><path d="M10 20 V38 H38 V20"/><path d="M22 24 l4 5 l-3 4 l4 5"/></g></svg>耐震等級1</th>
+          <th class="grade g-mid"><svg class="gh" viewBox="0 0 48 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20 L24 6 L42 20"/><path d="M10 20 V38 H38 V20"/><path d="M20 38 v-8 h8 v8"/></g></svg>耐震等級2</th>
+          <th class="grade g-own"><svg class="gh" viewBox="0 0 48 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 L24 4 L44 21"/><path d="M9 20 L24 8 L39 20"/><path d="M11 20 V38 H37 V20"/><path d="M18 28 l4.5 4.5 l8 -8.5"/></g></svg>耐震等級3<small>当社標準</small></th>
         </tr>
         <tr>
           <th class="rowh">耐震性能</th>
