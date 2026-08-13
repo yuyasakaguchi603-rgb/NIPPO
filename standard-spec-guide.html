@@ -4,15 +4,16 @@
 <meta charset="UTF-8">
 <title>標準仕様・性能ガイド</title>
 <style>
-  /* アクセントカラー(ゴールド⇔ネイビーを入れ替え済み)
-     元デザイン: ヘッダー帯・見出し文字=ネイビー / 罫線・マーカー=ゴールド */
+  /* アクセントカラー */
   :root {
-    --accent-main: #B08A2E;   /* ゴールド: ヘッダー帯・見出し文字・強調数値 */
-    --accent-line: #1E3A5F;   /* ネイビー: 罫線・セクションマーカー・ビュレット */
-    --card-bg: #EEF1F5;
-    --text: #333333;
-    --text-sub: #666666;
-    --rule: #DDDDDD;
+    --primary: #2E5D4F;      /* パイングリーン: ヘッダー帯・見出し・ハイライト段 */
+    --accent: #BC5B41;       /* テラコッタ: 罫線・マーカー・チップ・ビュレット */
+    --tier-low: #E4EDE8;     /* ピラミッド下段 */
+    --tier-mid: #C6D8D0;     /* ピラミッド中段 */
+    --card-bg: #EFF4F1;
+    --text: #26312C;
+    --text-sub: #5F6E67;
+    --rule: #D8E0DC;
   }
 
   @page { size: A4; margin: 0; }
@@ -36,7 +37,7 @@
 
   /* ヘッダー帯 */
   .page-header {
-    background: var(--accent-main);
+    background: var(--primary);
     color: #fff;
     padding: 16mm 20mm 8mm;
     height: 36mm;
@@ -54,7 +55,7 @@
   }
   .header-rule {
     height: 1.8mm;
-    background: var(--accent-line);
+    background: var(--accent);
   }
 
   .content { padding: 10mm 20mm 0; }
@@ -64,18 +65,18 @@
     display: flex;
     align-items: center;
     gap: 3mm;
-    margin: 8mm 0 5mm;
+    margin: 7mm 0 4.5mm;
   }
   .section-title::before {
     content: "";
     width: 2.2mm;
     height: 5.5mm;
-    background: var(--accent-line);
+    background: var(--accent);
   }
   .section-title h2 {
     font-size: 13pt;
     font-weight: 700;
-    color: var(--accent-main);
+    color: var(--primary);
     letter-spacing: 0.05em;
   }
 
@@ -85,44 +86,78 @@
     text-align: justify;
   }
 
-  /* 性能ハイライトカード */
-  .cards {
+  /* 性能ピラミッド */
+  .pyramids {
     display: flex;
-    gap: 8mm;
-    margin: 8mm 0 4mm;
+    gap: 7mm;
+    margin: 5mm 0 2mm;
   }
-  .card {
-    flex: 1;
-    background: var(--card-bg);
-    border-bottom: 1.6mm solid var(--accent-line);
-    padding: 8mm 5mm 7mm;
-    text-align: center;
+  .pyr { flex: 1; text-align: center; }
+  .pyr-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2mm;
+    margin-bottom: 3.5mm;
   }
-  .card .label { font-size: 9pt; color: var(--text); }
-  .card .value {
-    margin: 4mm 0;
-    font-size: 13pt;
+  .pyr-head .name { font-size: 10.5pt; font-weight: 700; color: var(--primary); }
+  .pyr-head .chip {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 8pt;
     font-weight: 700;
-    color: var(--accent-main);
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
+    padding: 1mm 3.5mm;
+    border-radius: 99px;
     white-space: nowrap;
   }
-  .card .desc {
+  .tier {
+    margin: 0 auto 0.9mm;
+    clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
+    padding: 1.9mm 0 2mm;
+    background: var(--tier-low);
+  }
+  .tier .t-label { font-size: 8pt; font-weight: 700; display: block; line-height: 1.4; }
+  .tier .t-value { font-size: 7.5pt; color: var(--text-sub); display: block; line-height: 1.4; }
+  .tier.own { background: var(--primary); }
+  .tier.own .t-label { color: #fff; }
+  .tier.own .t-value { color: rgba(255, 255, 255, 0.85); }
+  .t1 { width: 56%; }
+  .t2 { width: 76%; }
+  .t3 { width: 96%; }
+  .t2:not(.own) { background: var(--tier-mid); }
+  .pyr-caption {
+    margin-top: 2.5mm;
     font-size: 8pt;
-    line-height: 1.7;
+    line-height: 1.65;
     color: var(--text-sub);
     text-align: center;
   }
+  .pyr-legend {
+    margin-top: 1mm;
+    font-size: 8pt;
+    color: var(--text-sub);
+    text-align: right;
+  }
+  .pyr-legend .sw {
+    display: inline-block;
+    width: 2.6mm;
+    height: 2.6mm;
+    background: var(--primary);
+    vertical-align: -0.3mm;
+    margin-right: 1.2mm;
+  }
 
   /* 数値の見方 */
-  .metric { margin-bottom: 4.5mm; font-size: 10pt; line-height: 1.9; text-align: justify; }
-  .metric .mark { color: var(--accent-main); }
+  .metric { margin-bottom: 4mm; font-size: 10pt; line-height: 1.85; text-align: justify; }
+  .metric .mark { color: var(--accent); }
 
   .note {
     font-size: 8.5pt;
     color: var(--text-sub);
     line-height: 1.7;
-    margin-top: 4mm;
+    margin-top: 3.5mm;
   }
 
   /* 仕様一覧テーブル */
@@ -142,7 +177,7 @@
   table.spec th {
     width: 40mm;
     background: var(--card-bg);
-    color: var(--accent-main);
+    color: var(--primary);
     font-weight: 700;
     letter-spacing: 0.03em;
   }
@@ -152,7 +187,7 @@
   .reason h3 {
     font-size: 11pt;
     font-weight: 700;
-    color: var(--accent-main);
+    color: var(--primary);
     display: flex;
     align-items: baseline;
     gap: 3mm;
@@ -163,7 +198,7 @@
     width: 2.4mm;
     height: 2.4mm;
     border-radius: 50%;
-    background: var(--accent-line);
+    background: var(--accent);
     align-self: center;
   }
   .reason p {
@@ -202,23 +237,39 @@
     <p class="body">住まいの快適さは、間取りやデザインだけでは決まりません。冬暖かく夏涼しいこと、光熱費を抑えられること、地震に強いこと。目に見えにくいこれらの「性能」こそが、何十年と暮らす家の価値を左右します。当社は一棟ごとに性能を数値で確認しながら、長く快適に過ごせる住まいをお届けしています。</p>
 
     <div class="section-title"><h2>性能ハイライト</h2></div>
-    <div class="cards">
-      <div class="card">
-        <div class="label">断熱性能</div>
-        <div class="value">UA値 0.40〜0.56</div>
-        <div class="desc">HEAT20 G1〜G2水準(6地域)。国の省エネ基準(UA値0.87)を大きく上回る断熱性能です。</div>
+    <div class="pyramids">
+      <div class="pyr">
+        <div class="pyr-head">
+          <span class="name">断熱性能</span>
+          <span class="chip">当社 UA値 0.40〜0.56</span>
+        </div>
+        <div class="tier t1 own"><span class="t-label">HEAT20 G2</span><span class="t-value">UA値 0.46</span></div>
+        <div class="tier t2 own"><span class="t-label">HEAT20 G1</span><span class="t-value">UA値 0.56</span></div>
+        <div class="tier t3"><span class="t-label">国の省エネ基準</span><span class="t-value">UA値 0.87</span></div>
+        <p class="pyr-caption">G1〜G2水準(6地域)。国の省エネ基準を大きく上回る断熱性能です。</p>
       </div>
-      <div class="card">
-        <div class="label">気密性能</div>
-        <div class="value">C値 実測 0.1〜0.2</div>
-        <div class="desc">社内基準はC値0.5以下。実測では0.1〜0.2が最も多く、全国でもトップクラスの気密性能です。</div>
+      <div class="pyr">
+        <div class="pyr-head">
+          <span class="name">気密性能</span>
+          <span class="chip">当社 実測 C値 0.1〜0.2</span>
+        </div>
+        <div class="tier t1 own"><span class="t-label">実測 0.1〜0.2</span><span class="t-value">全国トップクラス</span></div>
+        <div class="tier t2"><span class="t-label">社内基準 0.5以下</span><span class="t-value">全棟で気密測定</span></div>
+        <div class="tier t3"><span class="t-label">高気密住宅の目安</span><span class="t-value">C値 1.0以下</span></div>
+        <p class="pyr-caption">隙間が少ないほど断熱と換気が設計どおりに働きます。</p>
       </div>
-      <div class="card">
-        <div class="label">耐震性能</div>
-        <div class="value">耐震等級3</div>
-        <div class="desc">最高等級の耐震等級3を、より精密な「許容応力度計算」による構造計算で確認しています。</div>
+      <div class="pyr">
+        <div class="pyr-head">
+          <span class="name">耐震性能</span>
+          <span class="chip">当社 耐震等級3</span>
+        </div>
+        <div class="tier t1 own"><span class="t-label">耐震等級3</span><span class="t-value">等級1の1.5倍</span></div>
+        <div class="tier t2"><span class="t-label">耐震等級2</span><span class="t-value">等級1の1.25倍</span></div>
+        <div class="tier t3"><span class="t-label">耐震等級1</span><span class="t-value">建築基準法レベル</span></div>
+        <p class="pyr-caption">最高等級3を「許容応力度計算」による構造計算で確認しています。</p>
       </div>
     </div>
+    <p class="pyr-legend"><span class="sw"></span>濃い段=当社の標準位置</p>
 
     <div class="section-title"><h2>数値の見方</h2></div>
     <p class="metric"><span class="mark">■</span> UA値(外皮平均熱貫流率) … 家全体からどれだけ熱が逃げやすいかを示す数値で、小さいほど高断熱です。飯塚市を含む6地域では、0.56でHEAT20 G1、0.46でG2の水準にあたります。</p>
