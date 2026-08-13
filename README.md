@@ -1,22 +1,23 @@
 # NIPPO
 
-## 標準仕様・性能ガイド
+## 標準仕様・性能ガイド(リベラルホーム)
 
-- `standard-spec-guide.html` — ドキュメントのソース(A4・3ページ)
+- `standard-spec-guide.html` — ドキュメントのソース(A4・4ページ)
 - `standard-spec-guide.pdf` — 生成済みPDF
 
-フォントはヒラギノ角ゴ(`Hiragino Kaku Gothic ProN`)を最優先で指定しています。ヒラギノはmacOS専用フォントのため、Macのブラウザで開いて印刷(PDF保存)するとヒラギノで出力されます。Mac以外の環境では Noto Sans CJK JP にフォールバックします。
+### デザイン
 
-アクセントカラーは `standard-spec-guide.html` 冒頭のCSS変数で変更できます:
+[liberalhome.co.jp](https://liberalhome.co.jp/) のブランドに準拠:
 
-```css
---primary: #2E5D4F; /* パイングリーン: ヘッダー帯・見出し・ピラミッドのハイライト段 */
---accent:  #BC5B41; /* テラコッタ: 罫線・マーカー・チップ・ビュレット */
-```
+- 配色: チャコール `#2A2A28` × 真鍮 `#A68B5B` × ベージュ系ニュートラル
+- フォント: 見出し=Shippori Mincho B1 / 本文=Zen Maru Gothic / 欧文=Cormorant Garamond(いずれもGoogle Fonts)
+- ロゴ(logo-white.png)はdata URIとしてHTMLに埋め込み済み
 
-性能ハイライト(UA値・C値・耐震等級)は3段のピラミッド図で表現し、当社の位置する段を濃色でハイライトしています。
+構成: ①考え方+性能ピラミッド ②耐震等級・UA値・C値の比較表 ③標準仕様一覧 ④なぜこの仕様なのか
 
-### PDFの再生成(ヘッドレスChrome)
+### PDFの再生成
+
+Google Fontsから上記3書体をインストールした環境で:
 
 ```sh
 chrome --headless --no-sandbox --print-to-pdf=standard-spec-guide.pdf \
