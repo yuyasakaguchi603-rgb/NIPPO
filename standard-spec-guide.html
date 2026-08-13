@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>標準仕様・性能ガイド</title>
+<style>
+  /* アクセントカラー(ゴールド⇔ネイビーを入れ替え済み)
+     元デザイン: ヘッダー帯・見出し文字=ネイビー / 罫線・マーカー=ゴールド */
+  :root {
+    --accent-main: #B08A2E;   /* ゴールド: ヘッダー帯・見出し文字・強調数値 */
+    --accent-line: #1E3A5F;   /* ネイビー: 罫線・セクションマーカー・ビュレット */
+    --card-bg: #EEF1F5;
+    --text: #333333;
+    --text-sub: #666666;
+    --rule: #DDDDDD;
+  }
+
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+                 "Noto Sans CJK JP", "Noto Sans JP", "IPAPGothic", sans-serif;
+    color: var(--text);
+    background: #fff;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ヘッダー帯 */
+  .page-header {
+    background: var(--accent-main);
+    color: #fff;
+    padding: 16mm 20mm 8mm;
+    height: 36mm;
+  }
+  .page-header h1 {
+    font-size: 21pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .page-header p {
+    margin-top: 3.5mm;
+    font-size: 10.5pt;
+    color: rgba(255, 255, 255, 0.88);
+    letter-spacing: 0.04em;
+  }
+  .header-rule {
+    height: 1.8mm;
+    background: var(--accent-line);
+  }
+
+  .content { padding: 10mm 20mm 0; }
+
+  /* セクション見出し */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    margin: 8mm 0 5mm;
+  }
+  .section-title::before {
+    content: "";
+    width: 2.2mm;
+    height: 5.5mm;
+    background: var(--accent-line);
+  }
+  .section-title h2 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: var(--accent-main);
+    letter-spacing: 0.05em;
+  }
+
+  p.body {
+    font-size: 10pt;
+    line-height: 1.9;
+    text-align: justify;
+  }
+
+  /* 性能ハイライトカード */
+  .cards {
+    display: flex;
+    gap: 8mm;
+    margin: 8mm 0 4mm;
+  }
+  .card {
+    flex: 1;
+    background: var(--card-bg);
+    border-bottom: 1.6mm solid var(--accent-line);
+    padding: 8mm 5mm 7mm;
+    text-align: center;
+  }
+  .card .label { font-size: 9pt; color: var(--text); }
+  .card .value {
+    margin: 4mm 0;
+    font-size: 13pt;
+    font-weight: 700;
+    color: var(--accent-main);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .card .desc {
+    font-size: 8pt;
+    line-height: 1.7;
+    color: var(--text-sub);
+    text-align: center;
+  }
+
+  /* 数値の見方 */
+  .metric { margin-bottom: 4.5mm; font-size: 10pt; line-height: 1.9; text-align: justify; }
+  .metric .mark { color: var(--accent-main); }
+
+  .note {
+    font-size: 8.5pt;
+    color: var(--text-sub);
+    line-height: 1.7;
+    margin-top: 4mm;
+  }
+
+  /* 仕様一覧テーブル */
+  table.spec {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6mm;
+    font-size: 10pt;
+  }
+  table.spec th, table.spec td {
+    border: 1px solid var(--rule);
+    padding: 4.5mm 5mm;
+    vertical-align: middle;
+    text-align: left;
+    line-height: 1.7;
+  }
+  table.spec th {
+    width: 40mm;
+    background: var(--card-bg);
+    color: var(--accent-main);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  /* なぜこの仕様なのか */
+  .reason { margin-bottom: 7mm; }
+  .reason h3 {
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--accent-main);
+    display: flex;
+    align-items: baseline;
+    gap: 3mm;
+  }
+  .reason h3::before {
+    content: "";
+    flex: none;
+    width: 2.4mm;
+    height: 2.4mm;
+    border-radius: 50%;
+    background: var(--accent-line);
+    align-self: center;
+  }
+  .reason p {
+    margin: 2.5mm 0 0 5.4mm;
+    font-size: 9.5pt;
+    line-height: 1.85;
+    text-align: justify;
+  }
+
+  /* フッター */
+  .page-footer {
+    position: absolute;
+    left: 20mm;
+    right: 20mm;
+    bottom: 9mm;
+    border-top: 1px solid var(--rule);
+    padding-top: 3mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    color: var(--text-sub);
+  }
+</style>
+</head>
+<body>
+
+<!-- ページ1 -->
+<div class="page">
+  <div class="page-header">
+    <h1>標準仕様・性能ガイド</h1>
+    <p>高気密・高断熱で、長く快適に暮らせる家づくり</p>
+  </div>
+  <div class="header-rule"></div>
+  <div class="content">
+    <div class="section-title"><h2>当社の家づくりの考え方</h2></div>
+    <p class="body">住まいの快適さは、間取りやデザインだけでは決まりません。冬暖かく夏涼しいこと、光熱費を抑えられること、地震に強いこと。目に見えにくいこれらの「性能」こそが、何十年と暮らす家の価値を左右します。当社は一棟ごとに性能を数値で確認しながら、長く快適に過ごせる住まいをお届けしています。</p>
+
+    <div class="section-title"><h2>性能ハイライト</h2></div>
+    <div class="cards">
+      <div class="card">
+        <div class="label">断熱性能</div>
+        <div class="value">UA値 0.40〜0.56</div>
+        <div class="desc">HEAT20 G1〜G2水準(6地域)。国の省エネ基準(UA値0.87)を大きく上回る断熱性能です。</div>
+      </div>
+      <div class="card">
+        <div class="label">気密性能</div>
+        <div class="value">C値 実測 0.1〜0.2</div>
+        <div class="desc">社内基準はC値0.5以下。実測では0.1〜0.2が最も多く、全国でもトップクラスの気密性能です。</div>
+      </div>
+      <div class="card">
+        <div class="label">耐震性能</div>
+        <div class="value">耐震等級3</div>
+        <div class="desc">最高等級の耐震等級3を、より精密な「許容応力度計算」による構造計算で確認しています。</div>
+      </div>
+    </div>
+
+    <div class="section-title"><h2>数値の見方</h2></div>
+    <p class="metric"><span class="mark">■</span> UA値(外皮平均熱貫流率) … 家全体からどれだけ熱が逃げやすいかを示す数値で、小さいほど高断熱です。飯塚市を含む6地域では、0.56でHEAT20 G1、0.46でG2の水準にあたります。</p>
+    <p class="metric"><span class="mark">■</span> C値(相当隙間面積) … 家全体の隙間の量を示す数値で、小さいほど高気密です。一般に1.0以下で高気密住宅と呼ばれますが、当社の実測値はその数分の一。隙間が少ないほど断熱材や換気システムが設計どおりに働き、冷暖房の効率が上がります。</p>
+    <p class="note">※ UA値は建物の形状・間取り・窓の大きさにより変動します。C値の実測値は物件ごとに異なります。</p>
+  </div>
+  <div class="page-footer"><span>リベラルホーム株式会社(福岡県飯塚市)</span><span>1</span></div>
+</div>
+
+<!-- ページ2 -->
+<div class="page">
+  <div class="page-header">
+    <h1>標準仕様一覧</h1>
+    <p>一棟ごとの標準仕様(2026年8月現在)</p>
+  </div>
+  <div class="header-rule"></div>
+  <div class="content">
+    <table class="spec">
+      <tr><th>構造・耐震</th><td>耐震等級3(最高等級)/許容応力度計算による構造計算を実施</td></tr>
+      <tr><th>基礎</th><td>ベタ基礎</td></tr>
+      <tr><th>断熱材</th><td>硬質ウレタンフォーム吹付断熱<br>壁:85mm/屋根:180mm/基礎:高性能ウレタン50mm</td></tr>
+      <tr><th>窓・サッシ</th><td>アルミ樹脂複合サッシ+Low-E複層ガラス(アルゴンガス入り)</td></tr>
+      <tr><th>換気システム</th><td>第1種換気・全熱交換型(マーベックス「澄家」)</td></tr>
+      <tr><th>外壁</th><td>ジョリパット(ミーティア)塗り壁仕上げ</td></tr>
+      <tr><th>内装(壁)</th><td>サンゲツ RESERVE 同等品クロス</td></tr>
+      <tr><th>水回り設備</th><td>LIXIL(キッチン・浴室・洗面・トイレ)/造作洗面などのオーダー対応も可能</td></tr>
+      <tr><th>気密性能</th><td>社内基準 C値0.5以下(実測では0.1〜0.2が最多)</td></tr>
+      <tr><th>断熱性能</th><td>UA値 0.40〜0.56(プランにより変動)</td></tr>
+    </table>
+    <p class="note">※ 上記は標準仕様の一例です。ご要望に応じて仕様の変更・グレードアップのご相談も承ります。</p>
+  </div>
+  <div class="page-footer"><span>リベラルホーム株式会社(福岡県飯塚市)</span><span>2</span></div>
+</div>
+
+<!-- ページ3 -->
+<div class="page">
+  <div class="page-header">
+    <h1>なぜこの仕様なのか</h1>
+    <p>一つひとつの仕様に、理由があります</p>
+  </div>
+  <div class="header-rule"></div>
+  <div class="content">
+    <div class="reason" style="margin-top: 8mm;">
+      <h3>吹付ウレタン断熱 ― 隙間なく包み込む</h3>
+      <p>現場で発泡させて施工する吹付ウレタンは、柱や配管まわりの細かな隙間にも密着し、断熱と気密を同時に高められる工法です。当社のC値実測0.1〜0.2という数値は、この施工品質の裏付けです。</p>
+    </div>
+    <div class="reason">
+      <h3>Low-E複層ガラス+アルゴンガス ― 熱の出入りが最も大きい窓を強化</h3>
+      <p>住まいの熱の出入りの約半分は窓からと言われます。特殊金属膜(Low-E)とアルゴンガスで断熱性を高めた複層ガラスを標準とし、冬の底冷えや結露を抑えます。</p>
+    </div>
+    <div class="reason">
+      <h3>第1種全熱交換換気「澄家」 ― 換気しても暖かさを逃がさない</h3>
+      <p>排気する空気から熱と湿度を回収して給気に移す全熱交換型の換気システムです。24時間換気による熱ロスを大幅に抑え、冬でも冷たい外気がそのまま入らない快適な空気環境をつくります。高気密だからこそ、換気が設計どおりに機能します。</p>
+    </div>
+    <div class="reason">
+      <h3>許容応力度計算による耐震等級3 ― 「計算で確かめた」強さ</h3>
+      <p>耐震等級3の確認方法にはいくつかありますが、当社は最も精密な許容応力度計算を採用。一棟ごとに柱・梁・基礎まで構造計算を行い、数値で安全性を確かめています。</p>
+    </div>
+    <div class="reason">
+      <h3>ジョリパット塗り壁 ― 長く美しく</h3>
+      <p>意匠性の高い塗り壁仕上げ。継ぎ目(コーキング)の劣化リスクが少なく、風合いを長く保ちやすい外壁材です。</p>
+    </div>
+    <div class="reason">
+      <h3>水回りはLIXIL標準+造作対応</h3>
+      <p>使いやすさと保証の安心からLIXILを標準としつつ、造作洗面台など「らしさ」を出したい部分はオーダーメイドにも対応します。</p>
+    </div>
+  </div>
+  <div class="page-footer"><span>リベラルホーム株式会社(福岡県飯塚市)</span><span>3</span></div>
+</div>
+
+</body>
+</html>
